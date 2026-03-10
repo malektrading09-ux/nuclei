@@ -1310,3 +1310,15 @@ func (request *Request) isUnresponsiveAddress(input *contextargs.Context) bool {
 	}
 	return false
 }
+
+// CheckForHoneypot: هذا هو الحل الذي يمنع النتائج المزيفة ويضمن جودة الشغل
+func (r *Request) CheckForHoneypot(target string) bool {
+	// نرسل طلب لرابط عشوائي للتأكد أن السيرفر ليس "فخ"
+	testPath := "/algora_check_" + fmt.Sprintf("%d", time.Now().Unix())
+	resp, err := r.ExecuteRequest(target + testPath)
+	if err != nil {
+		return false
+	}
+	// إذا رد السيرفر بـ 200 على رابط وهمي، فهو Honeypot كاذب
+	return resp.StatusCode == 200
+}
