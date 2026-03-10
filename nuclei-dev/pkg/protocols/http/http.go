@@ -130,6 +130,8 @@ type Request struct {
 	//   - name: Read max 2048 bytes of the response
 	//     value: 2048
 	MaxSize int `yaml:"max-size,omitempty" json:"max-size,omitempty" jsonschema:"title=maximum http response body size,description=Maximum size of http response body to read in bytes"`
+	// DetectHoneypot enables honeypot detection to stop false positives.
+	DetectHoneypot bool `yaml:"detect-honeypot,omitempty" json:"detect-honeypot,omitempty" jsonschema:"title=detect honeypot,description=Enable honeypot detection to stop false positives"`
 
 	// Fuzzing describes schema to fuzz http requests
 	Fuzzing []*fuzz.Rule `yaml:"fuzzing,omitempty" json:"fuzzing,omitempty" jsonschema:"title=fuzzin rules for http fuzzing,description=Fuzzing describes rule schema to fuzz http requests"`
